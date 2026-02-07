@@ -1,0 +1,105 @@
+<!-- app/views/eggs/index.html.erb -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Egg of the Day</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      background-color: #f5f5f5;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 40px;
+    }
+    
+    .egg-container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    img {
+      max-width: 400px;
+      width: 100%;
+      margin: 30px 0;
+      border-radius: 8px;
+    }
+    
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    
+    button:hover {
+      background-color: #45a049;
+    }
+    
+    #answer {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2196F3;
+      display: none;
+    }
+    
+    .add-egg-link {
+      margin-top: 30px;
+      display: inline-block;
+      color: #666;
+      text-decoration: none;
+    }
+    
+    .add-egg-link:hover {
+      color: #333;
+    }
+    
+    .no-eggs {
+      color: #999;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🥚 Egg of the Day</h1>
+  
+  <div class="egg-container">
+    <% if @egg %>
+      <%= image_tag @egg.image_url, alt: "Mystery egg" %>
+      
+      <br>
+      <button onclick="showAnswer()">Display the Answer</button>
+      
+      <div id="answer">
+        Species: <%= @egg.species %>
+      </div>
+    <% else %>
+      <p class="no-eggs">No eggs in the database yet. Add some eggs to get started!</p>
+    <% end %>
+  </div>
+  
+  <div class="add-egg-link">
+    <%= link_to "➕ Add a New Egg to Database", new_egg_path %>
+  </div>
+
+  <script>
+    function showAnswer() {
+      document.getElementById('answer').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
